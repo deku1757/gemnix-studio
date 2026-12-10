@@ -1,0 +1,153 @@
+
+.gemnix-glitch {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: #E5E8CE;
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.glitch-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch-main {
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+}
+
+/* Red channel */
+.glitch-red {
+  color: var(--glitch-red, #FF1744);
+  z-index: 1;
+}
+
+/* Blue channel */
+.glitch-blue {
+  color: var(--glitch-blue, #168BFF);
+  z-index: 0;
+}
+
+/* Glitch activation */
+.gemnix-glitch.is-glitching .glitch-red {
+  opacity: 0.9;
+  animation: gemnix-red-glitch 0.55s steps(2, end);
+}
+
+.gemnix-glitch.is-glitching .glitch-blue {
+  opacity: 0.9;
+  animation: gemnix-blue-glitch 0.55s steps(2, end);
+}
+
+.gemnix-glitch.is-glitching .glitch-main {
+  animation: gemnix-main-glitch 0.55s steps(2, end);
+}
+
+/* Strong intensity */
+.glitch-strong.is-glitching .glitch-red {
+  animation-duration: 0.65s;
+}
+
+.glitch-strong.is-glitching .glitch-blue {
+  animation-duration: 0.65s;
+}
+
+@keyframes gemnix-red-glitch {
+  0% {
+    transform: translate(0);
+    clip-path: inset(0 0 80% 0);
+  }
+
+  20% {
+    transform: translate(-7px, 2px);
+    clip-path: inset(15% 0 55% 0);
+  }
+
+  40% {
+    transform: translate(5px, -2px);
+    clip-path: inset(60% 0 10% 0);
+  }
+
+  60% {
+    transform: translate(-4px, 1px);
+    clip-path: inset(30% 0 40% 0);
+  }
+
+  80% {
+    transform: translate(3px, 0);
+    clip-path: inset(75% 0 5% 0);
+  }
+
+  100% {
+    transform: translate(0);
+    clip-path: inset(0);
+  }
+}
+
+@keyframes gemnix-blue-glitch {
+  0% {
+    transform: translate(0);
+    clip-path: inset(70% 0 0 0);
+  }
+
+  20% {
+    transform: translate(7px, -2px);
+    clip-path: inset(45% 0 20% 0);
+  }
+
+  40% {
+    transform: translate(-6px, 2px);
+    clip-path: inset(5% 0 70% 0);
+  }
+
+  60% {
+    transform: translate(4px, -1px);
+    clip-path: inset(55% 0 15% 0);
+  }
+
+  80% {
+    transform: translate(-3px, 1px);
+    clip-path: inset(10% 0 65% 0);
+  }
+
+  100% {
+    transform: translate(0);
+    clip-path: inset(0);
+  }
+}
+
+@keyframes gemnix-main-glitch {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(2px);
+  }
+
+  40% {
+    transform: translateX(-2px);
+  }
+
+  60% {
+    transform: translateX(1px);
+  }
+
+  80% {
+    transform: translateX(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gemnix-glitch *,
+  .gemnix-glitch {
+    animation: none !important;
+  }
+}

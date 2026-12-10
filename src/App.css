@@ -1,0 +1,4245 @@
+
+/* =====================================================
+   GEMNIX TECHNOLOGIES — COMPLETE WEBSITE STYLES
+   ===================================================== */
+
+/* FONTS */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+
+@font-face {
+  font-family: "Dune Rise";
+  src: url("/fonts/Dune_Rise.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =====================================================
+   GLOBAL
+   ===================================================== */
+
+:root {
+  --black: #050505;
+  --black-soft: #09090d;
+  --ivory: #E5E8CE;
+  --sage: #789575;
+  --violet: #8C52FF;
+  --grey: #AAA99F;
+
+  --glass: rgba(229, 232, 206, 0.045);
+  --glass-border: rgba(229, 232, 206, 0.13);
+  --glass-highlight: rgba(229, 232, 206, 0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--black);
+  color: var(--ivory);
+  font-family: "Inter", sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.website {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--black);
+}
+
+/* =====================================================
+   GLOBAL FLOWFIELD BACKGROUND
+   ===================================================== */
+
+.gemnix-wind {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  overflow: hidden;
+  color: var(--ivory) !important;
+  opacity: 1 !important;
+}
+
+.gemnix-wind .flow-field-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gemnix-wind .flow-field-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.website > section,
+.website > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================================
+   HOME / HERO
+   ===================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 0 6% 35px;
+
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Violet electric lighting */
+
+.hero-light {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+
+  width: 90%;
+  height: 650px;
+
+  left: 5%;
+  top: -390px;
+
+  border-radius: 0 0 50% 50%;
+  border: 5px solid #5100ff;
+  border-top: 0;
+
+  box-shadow:
+    0 15px 35px #5100ff,
+    0 35px 75px #3510ff,
+    0 60px 130px #2400a9,
+    inset 0 -15px 35px #7100ff;
+
+  filter: blur(5px);
+  transform: perspective(700px) rotateX(-8deg);
+}
+
+.hero-light-core {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -30px;
+  height: 100px;
+
+  background: #ffffff;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.9;
+}
+
+.hero-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(83, 25, 255, 0.19),
+      transparent 47%
+    ),
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(60, 20, 150, 0.08),
+      transparent 65%
+    );
+}
+
+/* =====================================================
+   NAVBAR — DESKTOP
+   ===================================================== */
+
+.navbar {
+  position: absolute !important;
+  z-index: 20 !important;
+
+  top: 20px !important;
+  left: 5% !important;
+  right: 5% !important;
+
+  width: 90% !important;
+  height: 76px;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+
+  border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+/* Brand logo */
+
+.brand-logo {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  width: 125px;
+}
+
+.brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Animated navigation pill */
+
+.continuous-tabs {
+  position: relative;
+  justify-self: center;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px;
+
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    to bottom,
+    #19191d,
+    #0c0c10
+  );
+
+  box-shadow:
+    inset 0 -2px 4px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 10px 25px rgba(0,0,0,0.3);
+}
+
+.tab-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 19px;
+
+  border: none;
+  outline: none;
+  border-radius: 999px;
+
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.active-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    to bottom,
+    #f4eee8,
+    #e8e0d8
+  );
+
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.tab-label {
+  position: relative;
+  z-index: 1;
+
+  color: #a09eaa;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.tab-button.is-active .tab-label {
+  color: #111114;
+}
+
+.tab-button:not(.is-active):hover .tab-label {
+  color: #ffffff;
+}
+
+/* Let's Talk button */
+
+.nav-contact {
+  justify-self: end;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 23px;
+
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+
+  font-size: 13px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.nav-contact:hover {
+  background: #ffffff12;
+  border-color: rgba(140,82,255,0.7);
+}
+
+.nav-contact span {
+  color: var(--violet);
+  margin-left: 10px;
+}
+
+/* =====================================================
+   HERO CONTENT
+   ===================================================== */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  text-align: center;
+
+  margin: auto 0;
+  padding-top: 45px;
+}
+
+.hero-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+
+  margin-bottom: 35px;
+
+  color: #b7b3c5;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: var(--violet);
+  border-radius: 50%;
+
+  box-shadow: 0 0 15px var(--violet);
+}
+
+/* Main GEMNIX title */
+
+.hero-title {
+  font-family: "Dune Rise", sans-serif !important;
+
+  font-size: clamp(4.5rem, 11.5vw, 10.5rem) !important;
+  font-weight: normal !important;
+  line-height: 1.15;
+
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+
+  color: var(--ivory) !important;
+  -webkit-text-fill-color: var(--ivory);
+  -webkit-text-stroke: 0;
+
+  opacity: 1;
+
+  text-shadow:
+    0 0 8px rgba(229,232,206,0.18),
+    0 0 24px rgba(140,82,255,0.25);
+}
+
+.hero-description {
+  width: 100%;
+  max-width: 750px;
+
+  margin: 50px auto 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  text-align: left;
+}
+
+.hero-description p {
+  color: #a6a6b1;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.scroll-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: #a6a6b1;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.scroll-link span {
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+
+  color: var(--violet);
+  font-size: 18px;
+}
+
+/* Hero bottom information */
+
+.hero-footer {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  min-height: 70px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-top: 1px solid rgba(255,255,255,0.13);
+
+  color: #777783;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =====================================================
+   SHARED SECTION STYLES
+   ===================================================== */
+
+.section-label {
+  position: relative;
+  z-index: 2;
+
+  color: var(--violet);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.about-eyebrow {
+  display: block;
+
+  font-size: 10px;
+  letter-spacing: 0.22em;
+
+  color: var(--violet);
+  margin-bottom: 25px;
+}
+
+/* =====================================================
+   GLASS SECTION PANELS
+   Home intentionally excluded
+   ===================================================== */
+
+.about-section,
+.services-section,
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: transparent !important;
+}
+
+.about-section::before,
+.services-section::before,
+.contact-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  inset: 24px 5%;
+
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      rgba(140,82,255,0.09),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(229,232,206,0.065),
+      rgba(229,232,206,0.018)
+    );
+
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.09),
+    0 20px 70px rgba(0,0,0,0.16);
+}
+
+/* =====================================================
+   ABOUT
+   ===================================================== */
+
+.about-section {
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 100px 9%;
+}
+
+.about-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 850px;
+  margin-top: 55px;
+}
+
+.about-content h2 {
+  font-family: "Dune Rise", sans-serif;
+
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  line-height: 1.25;
+  font-weight: normal;
+
+  color: var(--ivory);
+}
+
+.about-content h2 span {
+  color: var(--violet);
+}
+
+.about-description {
+  max-width: 560px;
+  margin-top: 30px;
+}
+
+.about-description p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.65;
+
+  color: var(--grey);
+  margin-bottom: 15px;
+}
+
+.about-link {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+
+  margin-top: 25px;
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid var(--violet);
+
+  color: var(--ivory);
+  font-size: 9px;
+  letter-spacing: 0.17em;
+
+  transition: color 0.3s ease;
+}
+
+.about-link:hover {
+  color: var(--violet);
+}
+
+.about-symbol {
+  position: absolute;
+
+  width: clamp(130px, 22vw, 300px);
+  height: auto;
+
+  object-fit: contain;
+
+  right: 8%;
+  bottom: 12%;
+
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* =====================================================
+   SERVICES
+   ===================================================== */
+
+.services-section {
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 100px 9%;
+  color: var(--ivory);
+}
+
+.services-heading {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+
+  margin: 35px 0 35px;
+}
+
+.services-heading h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  line-height: 1.2;
+  font-weight: normal;
+  color: var(--ivory);
+}
+
+.services-heading p {
+  max-width: 350px;
+
+  color: var(--grey);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.services-list {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.service-card {
+  min-height: 100px;
+
+  display: grid;
+  grid-template-columns: 60px 1fr 35px;
+  align-items: center;
+  gap: 22px;
+
+  padding: 20px 25px;
+  margin-top: 10px;
+
+  background: rgba(229,232,206,0.025);
+  border: 1px solid rgba(229,232,206,0.10);
+  border-radius: 12px;
+
+  transition:
+    background 350ms ease,
+    border-color 350ms ease,
+    transform 350ms ease;
+}
+
+.service-card:hover {
+  background: rgba(229,232,206,0.075);
+  border-color: rgba(140,82,255,0.45);
+  transform: translateY(-3px);
+}
+
+.service-number {
+  color: var(--violet);
+  font-size: 12px;
+}
+
+.service-info h3 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: normal;
+  color: var(--ivory);
+}
+
+.service-info p {
+  max-width: 500px;
+  margin-top: 9px;
+
+  color: var(--grey);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.service-arrow {
+  color: var(--violet);
+  font-size: 25px;
+}
+
+/* =====================================================
+   CONTACT
+   ===================================================== */
+
+.contact-section {
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 100px 9%;
+}
+
+.contact-section::before {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(140,82,255,0.13),
+      transparent 60%
+    ),
+    rgba(229,232,206,0.035);
+}
+
+.contact-section > .section-label {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-content {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: center;
+
+  gap: 60px;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.contact-heading h2 {
+  margin-top: 18px;
+  margin-bottom: 20px;
+
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 1.25;
+  font-weight: normal;
+  color: var(--ivory);
+}
+
+.contact-heading h2 span {
+  color: var(--violet);
+}
+
+.contact-heading > p {
+  max-width: 390px;
+  margin-top: 22px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  line-height: 1.7;
+
+  color: rgba(229,232,206,0.65);
+}
+
+/* =====================================================
+   KOKONUT UI — GEMNIX FLIP CARD
+   ===================================================== */
+
+.contact-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.gemnix-contact-flip {
+  width: min(100%, 320px) !important;
+  aspect-ratio: 7 / 9 !important;
+  margin-inline: auto;
+}
+
+.gemnix-card-face {
+  border: 1px solid rgba(229,232,206,0.2) !important;
+  background: rgba(15,17,15,0.92) !important;
+  color: var(--ivory) !important;
+
+  border-radius: 22px !important;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.gemnix-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(140,82,255,0.2),
+      transparent 38%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(120,149,117,0.15),
+      transparent 65%
+    );
+}
+
+.gemnix-card-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.gemnix-card-main {
+  margin-block: auto;
+}
+
+.gemnix-card-number {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--sage);
+}
+
+.gemnix-card-main h2 {
+  margin-top: 12px;
+
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+
+  color: var(--ivory);
+}
+
+.gemnix-card-main p {
+  margin-top: 15px;
+  max-width: 220px;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  color: rgba(229,232,206,0.65);
+}
+
+.gemnix-card-email {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 5px;
+
+  font-size: 12px;
+  color: var(--ivory);
+
+  border-bottom: 1px solid rgba(120,149,117,0.6);
+}
+
+.gemnix-card-email:hover {
+  color: var(--sage);
+}
+
+.gemnix-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(229,232,206,0.16);
+
+  color: var(--sage);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.gemnix-card-bottom span:last-child {
+  font-size: 20px;
+  color: var(--violet);
+}
+
+.contact-card-hint {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(229,232,206,0.45);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  padding: 55px 6% 30px;
+
+  background: transparent;
+  overflow: hidden;
+}
+
+.footer-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 60px 6% 25px;
+
+  border: 1px solid rgba(229,232,206,0.20);
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(229,232,206,0.14),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(140,82,255,0.16),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(229,232,206,0.11),
+      rgba(229,232,206,0.025) 55%,
+      rgba(140,82,255,0.07)
+    );
+
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.24),
+    inset 0 -1px 1px rgba(255,255,255,0.04),
+    0 25px 90px rgba(0,0,0,0.38);
+}
+
+.footer-glass::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  width: 70%;
+  height: 180%;
+
+  top: -90%;
+  left: 15%;
+
+  transform: rotate(-18deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.055),
+    rgba(140,82,255,0.08),
+    transparent
+  );
+
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.footer-top {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 35px;
+}
+
+.footer-brand img {
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-brand p {
+  margin-top: 22px;
+
+  color: rgba(229,232,206,0.60);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer-heading {
+  color: var(--violet);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.footer-column a,
+.footer-column > span:not(.footer-heading) {
+  color: rgba(229,232,206,0.70);
+  font-size: 11px;
+  transition: color 250ms ease;
+}
+
+.footer-column a:hover {
+  color: var(--ivory);
+}
+
+.footer-watermark {
+  position: relative;
+  z-index: 0;
+
+  margin-top: 65px;
+  margin-bottom: 35px;
+
+  text-align: center;
+
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(4rem, 16vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+
+  color: rgba(229,232,206,0.045);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+
+  padding-top: 22px;
+  border-top: 1px solid rgba(229,232,206,0.13);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom span,
+.footer-bottom a {
+  color: rgba(229,232,206,0.48);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.footer-bottom a:hover {
+  color: var(--violet);
+}
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .about-section,
+  .services-section,
+  .contact-section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+  }
+
+  .footer-top {
+    gap: 25px;
+  }
+}
+
+/* =====================================================
+   TABLET / MOBILE NAVBAR
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    top: 14px !important;
+    left: 5% !important;
+    right: 5% !important;
+
+    width: 90% !important;
+    height: auto !important;
+    min-height: 85px;
+
+    grid-template-columns: 1fr auto !important;
+    grid-template-rows: auto auto;
+    row-gap: 13px;
+
+    padding: 0 0 12px !important;
+  }
+
+  .brand-logo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 105px;
+  }
+
+  .nav-contact {
+    grid-column: 2;
+    grid-row: 1;
+
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  .continuous-tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-self: center;
+    width: auto;
+    max-width: 100%;
+
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .tab-button {
+    padding: 8px 12px;
+  }
+
+  .tab-label {
+    font-size: 10px;
+  }
+
+  .hero-content {
+    padding-top: 85px;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 12vw, 6rem) !important;
+    letter-spacing: 0.025em;
+  }
+
+  .hero-description {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+
+    margin-top: 35px;
+    text-align: center;
+  }
+
+  .hero-light {
+    width: 120%;
+    left: -10%;
+    top: -420px;
+    height: 600px;
+  }
+
+  .hero-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+    gap: 15px;
+  }
+
+  .about-section,
+  .services-section,
+  .contact-section {
+    padding: 90px 6%;
+  }
+
+  .about-content {
+    margin-top: 40px;
+  }
+
+  .about-content h2 {
+    font-size: clamp(2.4rem, 10vw, 4rem);
+  }
+
+  .about-description {
+    margin-top: 25px;
+  }
+
+  .about-symbol {
+    width: 150px;
+    right: 3%;
+    bottom: 5%;
+    opacity: 0.045;
+  }
+
+  .services-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 25px 0;
+  }
+
+  .services-heading h2 {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+  }
+
+  .service-card {
+    grid-template-columns: 35px 1fr 25px;
+    gap: 12px;
+    min-height: 90px;
+    padding: 15px;
+  }
+
+  .service-info h3 {
+    font-size: 18px;
+  }
+
+  .service-info p {
+    font-size: 14px;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    text-align: center;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(2.4rem, 10vw, 4rem);
+  }
+
+  .contact-heading > p {
+    margin-inline: auto;
+  }
+
+  .contact-card-wrapper {
+    width: 100%;
+  }
+
+  .gemnix-contact-flip {
+    max-width: 290px;
+  }
+
+  .about-section::before,
+  .services-section::before,
+  .contact-section::before {
+    inset: 18px 3%;
+    border-radius: 17px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 25px;
+  }
+
+  .footer-watermark {
+    font-size: 17vw;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 480px) {
+  .hero {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .brand-logo {
+    width: 90px;
+  }
+
+  .nav-contact {
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+
+  .continuous-tabs {
+    gap: 1px;
+    padding: 4px;
+  }
+
+  .tab-button {
+    padding: 8px 10px;
+  }
+
+  .tab-label {
+    font-size: 9px;
+  }
+
+  .hero-title {
+    font-size: 17vw !important;
+    letter-spacing: 0.025em;
+  }
+
+  .hero-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hero-description {
+    margin-top: 30px;
+  }
+
+  .hero-description p {
+    font-size: 12px;
+  }
+
+  .hero-footer span {
+    max-width: 48%;
+    line-height: 1.7;
+  }
+
+  .hero-footer span:last-child {
+    text-align: right;
+  }
+
+  .about-section,
+  .services-section,
+  .contact-section {
+    padding: 80px 5%;
+  }
+
+  .about-content h2 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .services-heading h2 {
+    font-size: clamp(1.8rem, 9vw, 2.7rem);
+  }
+
+  .service-card {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .service-info h3 {
+    font-size: 16px;
+  }
+
+  .service-info p {
+    font-size: 12px;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+  }
+
+  .gemnix-contact-flip {
+    max-width: 270px;
+  }
+
+  .gemnix-card-content {
+    padding: 21px;
+  }
+
+  .footer {
+    padding: 40px 4% 20px;
+  }
+
+  .footer-glass {
+    padding: 38px 7% 22px;
+    border-radius: 19px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 18px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand img {
+    width: 130px;
+  }
+
+  .footer-watermark {
+    margin-top: 45px;
+    font-size: 16vw;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-bottom span,
+  .footer-bottom a {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================
+   GEMNIX ORIGINAL BUSINESS CARD FLIP
+========================================= */
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.contact-heading {
+  min-width: 0;
+}
+
+.contact-heading h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  line-height: 1.25;
+  font-weight: normal;
+  color: var(--ivory);
+}
+
+.contact-heading h2 span {
+  color: var(--violet);
+}
+
+/* Landscape card dimensions */
+
+.contact-card-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.gemnix-contact-flip {
+  width: min(100%, 490px) !important;
+  aspect-ratio: 7 / 4 !important;
+  height: auto !important;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Both faces */
+
+.gemnix-card-face {
+  overflow: hidden !important;
+  border: 1px solid rgba(229, 232, 206, 0.22) !important;
+  border-radius: 12px !important;
+  background: #16002f !important;
+  padding: 0 !important;
+}
+
+/* Original artwork — no cropping or distortion */
+
+.gemnix-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.contact-card-hint {
+  color: rgba(229, 232, 206, 0.5);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    text-align: center;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(3rem, 11vw, 5rem);
+  }
+
+  .contact-card-wrapper {
+    width: 100%;
+  }
+
+  .gemnix-contact-flip {
+    width: min(100%, 460px) !important;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  .contact-content {
+    gap: 35px;
+  }
+
+  .gemnix-contact-flip {
+    width: 100% !important;
+    max-width: 360px;
+  }
+}
+
+
+/* =========================================
+   GEMNIX — FIXED 3D LANDSCAPE FLIP CARD
+========================================= */
+
+/* Card's outer frame */
+.gemnix-business-card {
+  position: relative !important;
+  display: block !important;
+
+  width: min(100%, 490px) !important;
+  height: auto !important;
+  aspect-ratio: 7 / 4 !important;
+
+  perspective: 1100px !important;
+  overflow: visible !important;
+}
+
+/* Tilt wrapper */
+.gemnix-business-card > div:nth-child(2) {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-style: preserve-3d !important;
+  -webkit-transform-style: preserve-3d !important;
+}
+
+/* Actual rotating card */
+.gemnix-business-card > div:nth-child(2) > div {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+
+  transform-style: preserve-3d !important;
+  -webkit-transform-style: preserve-3d !important;
+}
+
+/* Both faces must occupy exactly the same position */
+.gemnix-business-card .gemnix-business-card-face {
+  position: absolute !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  display: block !important;
+  overflow: hidden !important;
+
+  border: 1px solid rgba(229, 232, 206, 0.2) !important;
+  border-radius: 14px !important;
+
+  background: #08030f !important;
+
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+/* Original business-card artwork */
+.gemnix-card-image {
+  position: absolute !important;
+  inset: 0 !important;
+
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: fill !important;
+  object-position: center !important;
+
+  transform: none !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Card instruction */
+.card-instruction {
+  display: block;
+  margin-top: 12px;
+  color: rgba(229, 232, 206, 0.45);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+
+/* Contact layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.contact-card-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .contact-copy {
+    text-align: center;
+  }
+
+  .contact-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gemnix-business-card {
+    width: min(100%, 420px) !important;
+  }
+
+  .contact-layout {
+    gap: 32px;
+  }
+}
+
+
+/* FINAL HOME PAGE ADJUSTMENTS */
+
+.navbar {
+  grid-template-columns: 1fr auto !important;
+}
+
+/* Remove top-right CTA */
+.navbar > .nav-contact {
+  display: none !important;
+}
+
+/* Center hero content */
+.hero-content {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 0 3%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+}
+
+/* Remove hero description and scroll link */
+.hero-description,
+.scroll-link {
+  display: none !important;
+}
+
+/* Dune Rise title */
+.hero-title {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+
+  text-align: center;
+  font-weight: 700 !important;
+  font-synthesis: weight;
+
+  -webkit-text-stroke: 0.8px var(--ivory);
+}
+
+/* Keep mobile title centered */
+@media (max-width: 768px) {
+  .hero-title {
+    -webkit-text-stroke: 0.55px var(--ivory);
+  }
+}
+
+
+/* =========================================
+   GEMNIX — CENTERED NAVBAR
+========================================= */
+
+.navbar {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100%;
+}
+
+/* Keep logo on the left */
+.navbar .brand-logo {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+/* Precisely center navigation */
+.navbar .continuous-tabs {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  z-index: 10;
+  margin: 0 !important;
+}
+
+/* Responsive positioning */
+@media (max-width: 600px) {
+  .navbar .continuous-tabs {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+  }
+}
+
+
+/* =========================================
+   ABOUT — DYNAMIC TEXT
+========================================= */
+
+.about-dynamic-heading {
+  margin-top: 35px;
+  margin-bottom: 30px;
+}
+
+.about-dynamic-heading h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  color: #E5E8CE;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.about-animated-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #E5E8CE;
+}
+
+.about-dynamic-text {
+  color: #9C65FF;
+  font-weight: 700;
+  white-space: nowrap;
+  --dynamic-text-accent: #9C65FF;
+}
+
+.about-description {
+  max-width: 650px;
+}
+
+@media (max-width: 600px) {
+  .about-dynamic-heading {
+    margin-top: 24px;
+  }
+
+  .about-animated-line {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    gap: 9px;
+  }
+}
+
+
+/* =========================================
+   GEMNIX TYPOGRAPHY SYSTEM
+========================================= */
+
+/* All website content except Home */
+.website,
+.website * {
+  font-family: "Outfit", sans-serif !important;
+}
+
+/* General typography weight */
+.about-section h2,
+.services-section h2,
+.contact-section h2,
+.service-info h3 {
+  font-weight: 700;
+}
+
+/* Navigation */
+.continuous-tabs,
+.tab-button,
+.tab-label {
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 600;
+}
+
+/* Section labels and small text */
+.section-label,
+.hero-label,
+.footer-heading,
+.card-instruction {
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 500;
+}
+
+/* Animated About heading */
+.about-dynamic-heading,
+.about-animated-line,
+.about-dynamic-word {
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 800;
+}
+
+/* Home page: preserve Dune Rise */
+.hero-title {
+  font-family: "Dune Rise", sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* Home hero label and footer use Outfit */
+.hero-label,
+.hero-footer {
+  font-family: "Outfit", sans-serif !important;
+}
+
+.contact-glitch-word {
+  display: inline-block;
+  color: #8C52FF !important;
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.contact-heading {
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.contact-glitch-word [data-layer] {
+  color: #8C52FF;
+}
+
+
+/* =========================================
+   CONTACT GLITCH TYPOGRAPHY
+========================================= */
+
+.contact-heading {
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.contact-glitch-word {
+  display: inline-block;
+  color: #E5E8CE !important;
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Keep the original text ivory.
+   Red and blue appear only during the glitch. */
+.contact-glitch-word [data-layer="base"] {
+  color: #E5E8CE;
+}
+
+.contact-glitch-word [data-layer="channel"]:first-of-type {
+  color: #FF1744 !important;
+}
+
+.contact-glitch-word [data-layer="channel"]:nth-of-type(2) {
+  color: #168BFF !important;
+}
+
+
+/* =========================================
+   ABOUT — TYPEWRITER
+========================================= */
+
+.about-dynamic-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-dynamic-heading h2 {
+  margin: 0;
+}
+
+.about-animated-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.22em;
+  min-height: 1.2em;
+  font-family: "Tech", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.about-we-text,
+.about-dynamic-word,
+.about-word-period {
+  color: #E5E8CE;
+}
+
+.about-dynamic-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.about-typewriter-cursor {
+  display: inline-block;
+  color: #8C52FF;
+  margin-left: 3px;
+  animation: aboutCursorBlink 0.7s steps(1) infinite;
+}
+
+.about-word-period {
+  margin-left: -0.18em;
+}
+
+@keyframes aboutCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .about-animated-line {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+  }
+
+  .about-dynamic-heading {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-typewriter-cursor {
+    animation: none;
+  }
+}
+
+
+
+/* ABOUT HEADING */
+.about-dynamic-heading h2 {
+  font-family: "Tech", sans-serif;
+  font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  word-spacing: 0.04em;
+  margin: 0;
+  color: #E5E8CE;
+}
+
+/* ANIMATED WORD */
+.about-animated-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.18em;
+  min-height: 1.3em;
+
+  font-family: "Tech", sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  word-spacing: 0.04em;
+}
+
+/* Keep individual animated letters readable */
+.about-we-text,
+.about-dynamic-word,
+.about-word-period {
+  letter-spacing: inherit;
+}
+
+@media (max-width: 600px) {
+  .about-dynamic-heading h2 {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    letter-spacing: -0.02em;
+  }
+
+  .about-animated-line {
+    font-size: clamp(1.6rem, 7vw, 2.5rem);
+    letter-spacing: 0;
+  }
+}
+
+
+/* =========================================
+   GEMNIX — COMPACT SECTION SPACING
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 12px;
+}
+
+.hero,
+.about-section,
+.services-section,
+.contact-section {
+  box-sizing: border-box;
+}
+
+/* HOME */
+.hero {
+  min-height: 100svh;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+/* ABOUT */
+.about-section {
+  min-height: 0;
+  padding-top: clamp(48px, 7vh, 76px);
+  padding-bottom: clamp(48px, 7vh, 76px);
+}
+
+/* SERVICES */
+.services-section {
+  min-height: 0;
+  padding-top: clamp(48px, 7vh, 76px);
+  padding-bottom: clamp(48px, 7vh, 76px);
+}
+
+/* CONTACT */
+.contact-section {
+  min-height: 0;
+  padding-top: clamp(48px, 7vh, 76px);
+  padding-bottom: clamp(48px, 7vh, 76px);
+}
+
+/* Remove section index labels everywhere */
+.section-label {
+  display: none !important;
+}
+
+/* Keep section content from creating unwanted spacing */
+.about-content,
+.services-heading,
+.contact-layout {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .about-section,
+  .services-section,
+  .contact-section {
+    min-height: 0;
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+}
+
+
+
+/* =========================================
+   ABOUT — LARGE GM EMBLEM ON RIGHT
+========================================= */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.about-symbol {
+  position: absolute !important;
+
+  width: clamp(300px, 38vw, 520px) !important;
+  height: auto !important;
+
+  top: 50% !important;
+  left: 76% !important;
+  right: auto !important;
+  bottom: auto !important;
+
+  transform: translate(-50%, -50%) !important;
+
+  object-fit: contain;
+  opacity: 0.13 !important;
+
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .about-symbol {
+    width: clamp(200px, 65vw, 320px) !important;
+    left: 76% !important;
+    opacity: 0.10 !important;
+  }
+}
+
+
+/* =========================================
+   GEMNIX — INTERACTIVE SERVICE WIZARD
+========================================= */
+
+.service-wizard {
+  width: 100%;
+  max-width: 1000px;
+  margin: 24px auto 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid rgba(229, 232, 206, 0.13);
+  border-radius: 22px;
+  background: rgba(12, 12, 15, 0.66);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.wizard-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 6px;
+  margin-bottom: 35px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.wizard-progress-step {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 13px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(229, 232, 206, 0.55);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.wizard-progress-step span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+.wizard-progress-step.active,
+.wizard-progress-step.completed {
+  color: #111;
+  background: #E5E8CE;
+}
+
+.wizard-content {
+  animation: wizard-enter 0.35s ease both;
+}
+
+@keyframes wizard-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wizard-kicker {
+  color: #9C68FF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.wizard-content h3 {
+  margin: 13px 0 7px;
+  color: #E5E8CE;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+}
+
+.wizard-hint {
+  margin: 0 0 24px;
+  color: rgba(229, 232, 206, 0.58);
+  font-size: 14px;
+}
+
+.wizard-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.wizard-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 15px 18px;
+  border: 1px solid rgba(229, 232, 206, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #E5E8CE;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.wizard-option:hover {
+  border-color: rgba(140, 82, 255, 0.65);
+  background: rgba(140, 82, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.wizard-option.selected {
+  border-color: #8C52FF;
+  background: rgba(140, 82, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(140, 82, 255, 0.2);
+}
+
+.wizard-check {
+  display: grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid rgba(229, 232, 206, 0.25);
+  border-radius: 50%;
+  color: #A879FF;
+}
+
+.wizard-option.selected .wizard-check {
+  border-color: #8C52FF;
+  background: #8C52FF;
+  color: white;
+}
+
+.wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.wizard-next,
+.wizard-back {
+  min-height: 45px;
+  padding: 0 23px;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.wizard-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 1px solid #E5E8CE;
+  background: #E5E8CE;
+  color: #101010;
+}
+
+.wizard-next:hover:not(:disabled) {
+  border-color: #8C52FF;
+  background: #8C52FF;
+  color: white;
+}
+
+.wizard-next:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.wizard-back {
+  border: 1px solid rgba(229, 232, 206, 0.2);
+  background: transparent;
+  color: #E5E8CE;
+}
+
+.wizard-back:hover {
+  border-color: #8C52FF;
+  color: #B894FF;
+}
+
+.wizard-whatsapp {
+  border-color: #25D366;
+  background: #25D366;
+  color: #07190D;
+}
+
+.wizard-whatsapp:hover:not(:disabled) {
+  border-color: #25D366;
+  background: #25D366;
+  color: #07190D;
+  box-shadow: 0 0 25px rgba(37, 211, 102, 0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .service-wizard {
+    padding: 17px;
+    margin-top: 20px;
+    border-radius: 17px;
+  }
+
+  .wizard-progress {
+    margin-bottom: 25px;
+  }
+
+  .wizard-progress-step {
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 4px;
+    font-size: 10px;
+  }
+
+  .wizard-options {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .wizard-option {
+    min-height: 54px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .wizard-actions {
+    gap: 8px;
+  }
+
+  .wizard-next,
+  .wizard-back {
+    padding: 0 15px;
+    font-size: 10px;
+  }
+}
+
+
+/* GEMNIX SLIDE TO CONFIRM */
+
+.gemnix-contact-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 340px);
+  height: 64px;
+  padding: 6px;
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 1px solid rgba(229, 232, 206, 0.2);
+  border-radius: 999px;
+
+  background: #11130f;
+  color: #E5E8CE;
+
+  user-select: none;
+  touch-action: pan-y;
+  transition: opacity 0.3s ease;
+}
+
+.gemnix-contact-slider[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gemnix-slider-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+  background: rgba(120, 149, 117, 0.25);
+
+  transform-origin: left center;
+}
+
+.gemnix-slider-label {
+  position: absolute;
+  left: 62px;
+  right: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: none;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gemnix-slider-handle {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  border: 1px solid rgba(229, 232, 206, 0.3);
+  border-radius: 50%;
+
+  background: #E5E8CE;
+  color: #10120e;
+
+  box-shadow: 0 2px 18px rgba(120, 149, 117, 0.2);
+
+  cursor: grab;
+  touch-action: none;
+}
+
+.gemnix-slider-handle:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 600px) {
+  .gemnix-contact-slider {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+
+/* =========================================
+   GEMNIX CONTACT — REFINEMENTS
+========================================= */
+
+/* Slightly increase Contact section size */
+.contact-section {
+  padding-top: clamp(75px, 9vh, 110px) !important;
+  padding-bottom: clamp(75px, 9vh, 110px) !important;
+}
+
+/* Give the Contact content more breathing room */
+.contact-layout {
+  max-width: 1350px;
+  min-height: clamp(420px, 42vw, 540px);
+  gap: clamp(45px, 8vw, 120px);
+}
+
+/* Stronger Contact titles */
+.contact-heading {
+  font-weight: 800 !important;
+  line-height: 1.08;
+}
+
+.contact-heading,
+.contact-heading * {
+  font-weight: 800 !important;
+}
+
+/* Stronger eyebrow title */
+.contact-eyebrow {
+  font-weight: 800 !important;
+  letter-spacing: 0.16em;
+}
+
+/* Remove card instruction text */
+.card-instruction {
+  display: none !important;
+}
+
+/* Keep the card's accessibility hint hidden visually */
+.gemnix-business-card > .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .contact-layout {
+    min-height: auto;
+    gap: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding-top: 55px !important;
+    padding-bottom: 55px !important;
+  }
+
+  .contact-layout {
+    gap: 32px;
+  }
+}
+
+/* ========================================
+   GEMNIX — CONTACT US PROMINENT CTA
+======================================== */
+
+.contact-heading {
+  font-size: clamp(3.5rem, 8vw, 7.5rem) !important;
+  font-weight: 900 !important;
+  line-height: 0.95 !important;
+  letter-spacing: -0.055em;
+  max-width: 650px;
+}
+
+.contact-heading,
+.contact-heading * {
+  font-weight: 900 !important;
+}
+
+.contact-whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 17px 30px;
+  border: 1px solid #789575;
+  border-radius: 50px;
+  background: #789575;
+  color: #080a08;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contact-whatsapp-button:hover {
+  background: #E5E8CE;
+  border-color: #E5E8CE;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(120, 149, 117, 0.2);
+}
+
+.contact-whatsapp-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+@media (max-width: 768px) {
+  .contact-heading {
+    font-size: clamp(3rem, 13vw, 5rem) !important;
+  }
+
+  .contact-whatsapp-button {
+    padding: 15px 24px;
+    font-size: 12px;
+  }
+}
+
+
+/* =====================================================
+   GEMNIX — FINAL MOBILE RESPONSIVE OVERRIDES
+   Optimized for Pixel 7 and smaller screens
+===================================================== */
+
+/* Prevent horizontal overflow */
+html,
+body,
+#root,
+.website {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================
+   HOME / HERO
+========================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    padding: 12px 5% 18px;
+  }
+
+  .navbar {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px;
+
+    padding: 12px 0 15px !important;
+  }
+
+  .navbar .brand-logo {
+    width: clamp(68px, 22vw, 95px);
+    flex-shrink: 0;
+  }
+
+  .navbar .continuous-tabs {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+
+    display: flex;
+    flex-shrink: 0;
+    justify-self: auto;
+
+    max-width: calc(100% - 80px);
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .tab-button {
+    min-height: 36px;
+    padding: 8px clamp(7px, 2vw, 11px);
+  }
+
+  .tab-label {
+    font-size: clamp(9px, 2.5vw, 11px);
+  }
+
+  .hero-content {
+    width: 100%;
+    margin: auto 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .hero-label {
+    margin-bottom: 24px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  .hero-title {
+    width: 100%;
+    font-size: clamp(2.8rem, 15vw, 6.5rem) !important;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+  }
+
+  .hero-footer {
+    min-height: 52px;
+    gap: 12px;
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .hero-footer span {
+    max-width: 48%;
+    line-height: 1.6;
+  }
+
+  .hero-footer span:last-child {
+    text-align: right;
+  }
+
+  .hero-light {
+    width: 130%;
+    height: 470px;
+    left: -15%;
+    top: -320px;
+  }
+
+  .hero-light-core {
+    filter: blur(45px);
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(83, 25, 255, 0.22),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 50% 45%,
+        rgba(60, 20, 150, 0.09),
+        transparent 70%
+      );
+  }
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+@media (max-width: 768px) {
+  .about-section {
+    min-height: auto;
+    padding: 75px 7% !important;
+    justify-content: center;
+  }
+
+  .about-section::before,
+  .services-section::before,
+  .contact-section::before {
+    inset: 12px 3%;
+    border-radius: 18px;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .about-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    line-height: 1.6;
+  }
+
+  .about-dynamic-heading {
+    margin: 22px 0;
+    gap: 12px;
+  }
+
+  .about-dynamic-heading h2 {
+    font-size: clamp(2rem, 9vw, 3.4rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .about-animated-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    font-size: clamp(1.7rem, 7.5vw, 2.8rem);
+    line-height: 1.3;
+  }
+
+  .about-we-text,
+  .about-dynamic-word,
+  .about-word-period {
+    max-width: 100%;
+  }
+
+  .about-dynamic-word {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .about-description {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 22px;
+  }
+
+  .about-description p {
+    font-size: 17px;
+    line-height: 1.65;
+    margin-bottom: 13px;
+  }
+
+  .about-symbol {
+    width: clamp(180px, 60vw, 280px) !important;
+    left: 82% !important;
+    top: 55% !important;
+    opacity: 0.075 !important;
+  }
+}
+
+/* =========================================
+   SERVICES
+========================================= */
+
+@media (max-width: 768px) {
+  .services-section {
+    min-height: auto;
+    padding: 75px 6% !important;
+  }
+
+  .services-heading {
+    width: 100%;
+    margin: 0 0 25px;
+    gap: 13px;
+  }
+
+  .services-heading h2 {
+    font-size: clamp(2rem, 9vw, 3.3rem);
+    line-height: 1.2;
+  }
+
+  .services-heading p {
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .service-wizard {
+    width: 100%;
+    max-width: 100%;
+    margin: 18px auto 0;
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .wizard-progress {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 25px;
+  }
+
+  .wizard-progress-step {
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 3px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .wizard-progress-step span {
+    width: 22px;
+    height: 22px;
+  }
+
+  .wizard-content h3 {
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.25;
+  }
+
+  .wizard-hint {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .wizard-options {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .wizard-option {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 13px;
+    font-size: 13px;
+  }
+
+  .wizard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wizard-next,
+  .wizard-back {
+    min-height: 45px;
+    padding: 0 16px;
+  }
+
+  .gemnix-contact-slider {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .gemnix-slider-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+@media (max-width: 768px) {
+  .contact-section {
+    min-height: auto;
+    padding: 75px 7% !important;
+  }
+
+  .contact-layout {
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 35px;
+  }
+
+  .contact-copy {
+    width: 100%;
+    text-align: center;
+  }
+
+  .contact-eyebrow {
+    display: block;
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
+  }
+
+  .contact-heading {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+
+    font-size: clamp(3.2rem, 13vw, 5rem) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-description {
+    width: 100%;
+    max-width: 350px;
+    margin: 18px auto 0;
+
+    font-size: 16px;
+    line-height: 1.65;
+    text-align: center;
+  }
+
+  .contact-whatsapp-button {
+    display: flex;
+    width: 100%;
+    max-width: 340px;
+    min-height: 54px;
+
+    margin: 25px auto 0;
+    padding: 14px 17px;
+
+    justify-content: center;
+    gap: 10px;
+
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .contact-card-area {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .gemnix-business-card {
+    width: min(100%, 420px) !important;
+    max-width: 100%;
+    aspect-ratio: 7 / 4 !important;
+  }
+
+  .gemnix-business-card .gemnix-business-card-face {
+    border-radius: 12px !important;
+  }
+
+  .gemnix-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+  }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 30px 4% 18px;
+  }
+
+  .footer-glass {
+    width: 100%;
+    padding: 35px 6% 22px;
+    border-radius: 18px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand img {
+    width: 125px;
+  }
+
+  .footer-brand p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .footer-column {
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .footer-heading {
+    font-size: 9px;
+  }
+
+  .footer-column a,
+  .footer-column > span:not(.footer-heading) {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-watermark {
+    margin: 40px 0 28px;
+    font-size: 15vw;
+    letter-spacing: -0.06em;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-bottom span,
+  .footer-bottom a {
+    font-size: 7px;
+    line-height: 1.6;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .navbar {
+    gap: 6px;
+  }
+
+  .navbar .brand-logo {
+    width: 65px;
+  }
+
+  .navbar .continuous-tabs {
+    max-width: calc(100% - 70px);
+    gap: 0;
+    padding: 2px;
+  }
+
+  .tab-button {
+    padding: 7px 6px;
+  }
+
+  .tab-label {
+    font-size: 8px;
+  }
+
+  .hero-title {
+    font-size: 14.5vw !important;
+  }
+
+  .hero-footer {
+    font-size: 6px;
+  }
+
+  .about-section,
+  .services-section,
+  .contact-section {
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+
+  .service-wizard {
+    padding: 13px;
+  }
+
+  .wizard-progress-step {
+    font-size: 9px;
+  }
+
+  .contact-heading {
+    font-size: 13vw !important;
+  }
+
+  .contact-whatsapp-button {
+    font-size: 10px;
+    padding-inline: 10px;
+  }
+
+  .footer-glass {
+    padding-inline: 5%;
+  }
+}
+
+/* =========================================
+   MOBILE TOUCH + ACCESSIBILITY
+========================================= */
+
+@media (hover: none) {
+  .wizard-option:hover {
+    transform: none;
+  }
+
+  .contact-whatsapp-button:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard-content {
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   GEMNIX — WALKING CROWD FOOTER
+========================================= */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-crowd {
+  position: relative;
+  width: 100%;
+  height: clamp(230px, 38vh, 420px);
+
+  margin: 12px -6% -30px;
+  width: calc(100% + 12%);
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.crowd-canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.footer-crowd-credit {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  z-index: 2;
+
+  color: rgba(229, 232, 206, 0.35);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-align: right;
+  pointer-events: auto;
+}
+
+.footer-crowd-credit a {
+  color: rgba(229, 232, 206, 0.6);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .footer-crowd {
+    height: 250px;
+    margin-top: 5px;
+  }
+
+  .footer-crowd-credit {
+    right: 8px;
+    bottom: 7px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+.footer-crowd {
+  height: 320px;
+}
+}
+/* GEMNIX — CLEAN WALKING CROWD */
+
+.footer {
+  position: relative;
+  overflow: visible !important;
+}
+
+.footer-crowd {
+  position: relative;
+  isolation: isolate;
+  display: block;
+
+  width: 100%;
+  height: 230px;
+
+  margin: 35px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+}
+
+.crowd-canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-crowd-credit {
+  position: absolute;
+  right: 15px;
+  bottom: 8px;
+  z-index: 2;
+
+  font-size: 8px;
+  color: rgba(229, 232, 206, 0.5);
+}
+
+@media (max-width: 768px) {
+  .footer-crowd {
+    height: 175px;
+    margin-top: 25px;
+  }
+}
+
+
+
+
+
+/* =========================================
+   GEMNIX — CROWD BEHIND GLASS FOOTER
+========================================= */
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden !important;
+}
+
+/* Moving crowd becomes the background */
+.footer-crowd {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Canvas fills the entire footer */
+.footer-crowd canvas {
+  position: absolute !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+
+  opacity: 0.85;
+}
+
+/* Glass panel stays above the crowd */
+.footer-glass {
+  position: relative;
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(229,232,206,0.10),
+      rgba(229,232,206,0.025) 55%,
+      rgba(140,82,255,0.06)
+    );
+
+  backdrop-filter: blur(5px) saturate(125%);
+  -webkit-backdrop-filter: blur(5px) saturate(125%);
+}
+
+/* Keep footer text above its background */
+.footer-top,
+.footer-watermark,
+.footer-bottom {
+  position: relative;
+  z-index: 3;
+}
+
+/* Hide the separate crowd caption */
+.footer-crowd-credit {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .footer-crowd canvas {
+    opacity: 0.7;
+  }
+}
+
+
+/* GEMNIX FOOTER REFINEMENT */
+
+.footer-glass {
+  padding-top: 38px !important;
+  padding-bottom: 18px !important;
+  min-height: 0 !important;
+}
+
+.footer-top {
+  margin-bottom: 20px !important;
+}
+
+.footer-watermark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px auto 20px !important;
+  height: 75px;
+  position: relative;
+  z-index: 3;
+}
+
+.footer-watermark img {
+  display: block;
+  width: min(380px, 65%);
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+  opacity: 0.12;
+}
+
+.footer-bottom {
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 4;
+}
+
+
+/* GEMNIX FOOTER — TWO COLUMN LAYOUT */
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-column a,
+.footer-column span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* FINAL GEMNIX FOOTER LAYOUT */
+
+.footer-top {
+  display: grid !important;
+  grid-template-columns: 1.3fr 1fr 1.2fr !important;
+  align-items: start;
+  gap: 50px;
+  width: 100%;
+}
+
+.footer-brand,
+.footer-column {
+  min-width: 0;
+}
+
+.footer-brand img {
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 30px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-top {
+    grid-template-columns: 1fr !important;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+}
+
+
+/* =================================
+   GEMNIX — THREE STEP WIZARD
+================================= */
+
+/* GREEN STEP INDICATORS */
+
+.wizard-progress-step.active {
+  background: #789575 !important;
+  color: #10130f !important;
+  border-color: #789575 !important;
+}
+
+.wizard-progress-step.completed {
+  background: rgba(120, 149, 117, 0.2) !important;
+  color: #a9c6a4 !important;
+  border-color: #789575 !important;
+}
+
+.wizard-progress-step.active span,
+.wizard-progress-step.completed span {
+  border-color: #789575;
+}
+
+/* PURPLE OPTION BUTTONS */
+
+.wizard-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wizard-option {
+  flex: 0 1 auto !important;
+  width: fit-content !important;
+  min-width: 150px;
+  max-width: 100%;
+  min-height: 43px;
+  padding: 10px 14px !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  border: 1px solid rgba(183, 148, 244, 0.35) !important;
+  border-radius: 9px !important;
+
+  background: rgba(107, 70, 193, 0.09) !important;
+  color: #e9d8fd !important;
+
+  transition: all 0.2s ease;
+}
+
+.wizard-option:hover {
+  background: rgba(107, 70, 193, 0.2) !important;
+  border-color: #9f7aea !important;
+}
+
+.wizard-option.selected {
+  background: rgba(107, 70, 193, 0.3) !important;
+  border-color: #b794f4 !important;
+  box-shadow: 0 0 15px rgba(159, 122, 234, 0.12);
+}
+
+.wizard-check {
+  color: #c4a5fd !important;
+  flex-shrink: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .wizard-option {
+    min-width: 0;
+    width: 100% !important;
+  }
+}
+
+/* Space between options and Continue button */
+
+.wizard-content > .wizard-next {
+  margin-top: 20px !important;
+}
+
+.wizard-content > .wizard-actions {
+  margin-top: 20px !important;
+}
+
+/* Proper spacing before Continue */
+.wizard-options {
+  margin-bottom: 24px !important;
+}
+
+/* Prevent button from collapsing into options */
+.wizard-content > .wizard-next {
+  display: inline-flex;
+  margin-top: 0 !important;
+}
+
+/* Step indicators – Ivory */
+.wizard-step.active,
+.wizard-step.completed {
+  background: #E5E8CE !important;
+  color: #151515 !important;
+  border-color: #E5E8CE !important;
+}
+
+/* Continue button – Sage green */
+.wizard-next,
+.wizard-actions .wizard-next {
+  background: #789575 !important;
+  color: #101510 !important;
+  border: 1px solid #789575 !important;
+}
+
+.wizard-next:hover,
+.wizard-actions .wizard-next:hover {
+  background: #8FA98C !important;
+  border-color: #8FA98C !important;
+}
+
+/* =================================
+   WIZARD – IVORY & PURPLE THEME
+================================= */
+
+/* All three step indicators – Ivory */
+.wizard-step,
+.wizard-step.active,
+.wizard-step.completed {
+  background: #E5E8CE !important;
+  color: #151515 !important;
+  border-color: #E5E8CE !important;
+}
+
+/* Continue button – Purple gradient */
+.wizard-next,
+.wizard-actions .wizard-next {
+  background: linear-gradient(
+    120deg,
+    #8C52FF 0%,
+    #6B35D5 50%,
+    #A56BFF 100%
+  ) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #8C52FF !important;
+  box-shadow: 0 4px 18px rgba(140, 82, 255, 0.22);
+}
+
+/* Hover */
+.wizard-next:hover,
+.wizard-actions .wizard-next:hover {
+  background: linear-gradient(
+    120deg,
+    #A56BFF,
+    #8C52FF,
+    #7540E8
+  ) !important;
+  box-shadow: 0 6px 24px rgba(140, 82, 255, 0.35);
+}
+
+/* =====================================
+   GEMNIX – IVORY PROGRESS STEPS
+===================================== */
+
+.wizard-progress-step,
+.wizard-progress-step.active,
+.wizard-progress-step.completed {
+  background: #E5E8CE !important;
+  color: #111111 !important;
+  border: 1px solid #E5E8CE !important;
+  box-shadow: none !important;
+}
+
+/* Step number */
+.wizard-progress-step span {
+  color: #111111 !important;
+  border-color: #111111 !important;
+}
+
+/* =====================================
+   PURPLE GRADIENT CONTINUE BUTTON
+===================================== */
+
+.wizard-next {
+  background: linear-gradient(
+    120deg,
+    #8C52FF,
+    #6B35D5,
+    #A56BFF
+  ) !important;
+
+  color: #FFFFFF !important;
+  border: 1px solid #8C52FF !important;
+  box-shadow: 0 4px 18px rgba(140, 82, 255, 0.25) !important;
+}
+
+.wizard-next:hover {
+  background: linear-gradient(
+    120deg,
+    #A56BFF,
+    #8C52FF,
+    #7540E8
+  ) !important;
+}
+
+/* Remove green from completed/active progress states */
+.wizard-progress-step.active,
+.wizard-progress-step.completed {
+  background-color: #E5E8CE !important;
+}
+
+/* Upcoming steps – muted */
+.wizard-progress-step {
+  background: #1C1C1C !important;
+  color: #777777 !important;
+  border: 1px solid #333333 !important;
+  opacity: 0.7;
+}
+
+/* Active and completed steps – bright ivory */
+.wizard-progress-step.active,
+.wizard-progress-step.completed {
+  background: #E5E8CE !important;
+  color: #111111 !important;
+  border: 1px solid #E5E8CE !important;
+  opacity: 1;
+  box-shadow: 0 0 18px rgba(229, 232, 206, 0.12) !important;
+}
+
+/* Step numbers */
+.wizard-progress-step.active span,
+.wizard-progress-step.completed span {
+  color: #111111 !important;
+  border-color: #111111 !important;
+}
+
+
+/* =====================================
+   GEMNIX CINEMATIC INTRO
+===================================== */
+
+.gemnix-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+}
+
+/* LOGO HELLO */
+
+.intro-logo {
+  width: min(62vw, 420px);
+  max-height: 30vh;
+  object-fit: contain;
+  opacity: 0;
+  animation: gemnixHello 2.6s
+    cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+@keyframes gemnixHello {
+  0% {
+    opacity: 0;
+    transform: scale(.55);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* RED FABRIC CURTAIN */
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #390008 0%,
+      #8e0015 12%,
+      #c20b27 25%,
+      #65000d 38%,
+      #a9001c 52%,
+      #48000a 67%,
+      #b50923 82%,
+      #390008 100%
+    );
+
+  box-shadow:
+    inset 0 0 100px rgba(0,0,0,.6);
+  animation: curtainAppear .8s ease-out both;
+  transition: transform 1.5s
+    cubic-bezier(.76, 0, .24, 1);
+}
+
+@keyframes curtainAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fabric folds */
+
+.curtain-folds {
+  position: absolute;
+  inset: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,.38) 0px,
+      rgba(255,70,90,.15) 35px,
+      rgba(255,255,255,.12) 65px,
+      rgba(0,0,0,.32) 105px
+    );
+
+  filter: blur(3px);
+
+  box-shadow:
+    inset 0 0 100px rgba(0,0,0,.5);
+}
+
+.intro-curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.13),
+      transparent 18%,
+      transparent 75%,
+      rgba(0,0,0,.5)
+    );
+
+  pointer-events: none;
+}
+
+/* Pull instruction */
+
+.curtain-instruction {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  color: #E5E8CE;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .35em;
+
+  transition: opacity .3s;
+}
+
+.curtain-instruction span {
+  font-size: 32px;
+  animation: pullArrow 1.2s ease-in-out infinite;
+}
+
+@keyframes pullArrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Curtain opening */
+
+.gemnix-intro.opening .intro-curtain {
+  transform: translateY(-110%);
+  pointer-events: none;
+}
+
+.gemnix-intro.opening .curtain-instruction {
+  opacity: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .intro-logo {
+    width: 75vw;
+  }
+
+  .curtain-instruction {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-logo {
+    animation-duration: 1ms;
+  }
+
+  .intro-curtain {
+    transition-duration: .3s;
+  }
+}
+
+
+/* =====================================
+   GEMNIX CINEMATIC INTRO
+===================================== */
+
+.gemnix-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #080808;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* LOGO FADE IN */
+
+.intro-logo {
+  width: min(600px, 90vw);
+  height: auto;
+  object-fit: contain;
+
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(0.94);
+
+  animation:
+    gemnixLogoFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    gemnixLogoShine 1.5s ease-in-out 1s infinite alternate;
+}
+
+@keyframes gemnixLogoFadeIn {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+/* SOFT IVORY SHINE */
+
+@keyframes gemnixLogoShine {
+  from {
+    filter: drop-shadow(0 0 7px rgba(229, 232, 206, 0.15));
+  }
+
+  to {
+    filter:
+      drop-shadow(0 0 18px rgba(229, 232, 206, 0.5))
+      drop-shadow(0 0 42px rgba(229, 232, 206, 0.25));
+  }
+}
+
+/* LOGO BLURS AWAY */
+
+.gemnix-intro.exit {
+  animation: introFadeOut 0.9s ease forwards;
+}
+
+.gemnix-intro.exit .intro-logo {
+  animation: gemnixLogoBlurOut 0.9s ease forwards;
+}
+
+@keyframes gemnixLogoBlurOut {
+  to {
+    opacity: 0;
+    filter: blur(25px);
+    transform: scale(1.08);
+  }
+}
+
+@keyframes introFadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* HOMEPAGE — NORMAL APPEARANCE AFTER THE INTRO */
+
+.hero,
+.hero.hero-growing {
+  clip-path: none !important;
+  animation: none !important;
+  opacity: 1;
+}
+
+/* The intro overlay alone fades away; the homepage has no circular reveal. */
+
+.gemnix-intro {
+  transition: opacity 0.9s ease;
+}
+
+.gemnix-intro.exit {
+  animation: introFadeOut 0.9s ease forwards;
+}
+
+@keyframes introFadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+
+/* =========================================
+   GEMNIX — COMPACT MOBILE FOOTER
+   Keeps the desktop footer unchanged.
+========================================= */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 22px 4% 12px !important;
+  }
+
+  .footer-glass {
+    width: 100%;
+    padding: 22px 5% 14px !important;
+    border-radius: 15px !important;
+  }
+
+  /* Brand occupies the first row; the two link groups sit side by side. */
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 18px 14px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1 !important;
+  }
+
+  .footer-brand img {
+    width: 112px !important;
+    max-width: 100%;
+  }
+
+  .footer-brand p {
+    max-width: 270px;
+    margin-top: 9px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  .footer-column {
+    min-width: 0;
+    gap: 8px !important;
+  }
+
+  .footer-heading {
+    margin-bottom: 2px !important;
+    font-size: 8px !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  .footer-column a,
+  .footer-column > span:not(.footer-heading) {
+    font-size: 9px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-watermark {
+    height: 42px !important;
+    margin: 8px auto 10px !important;
+  }
+
+  .footer-watermark img {
+    width: min(220px, 70%) !important;
+    max-height: 36px !important;
+  }
+
+  .footer-bottom {
+    padding-top: 11px !important;
+    gap: 7px !important;
+  }
+
+  .footer-bottom span,
+  .footer-bottom a {
+    font-size: 6px !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  /* Keep the animated crowd as a background, not extra footer height. */
+  .footer-crowd {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer {
+    padding: 18px 3% 10px !important;
+  }
+
+  .footer-glass {
+    padding: 18px 4% 12px !important;
+  }
+
+  .footer-top {
+    gap: 15px 10px !important;
+  }
+
+  .footer-brand p {
+    font-size: 12px !important;
+  }
+
+  .footer-column a,
+  .footer-column > span:not(.footer-heading) {
+    font-size: 8px !important;
+  }
+}

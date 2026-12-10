@@ -1,0 +1,692 @@
+
+/* ==========================================
+   GEMNIX — ST PAGE FLIP BOOK
+========================================== */
+
+.gemnix-portfolio {
+  width: 100%;
+  padding: 110px 7%;
+  color: #E5E8CE;
+  background: #080808;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 65px;
+}
+
+.portfolio-eyebrow {
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: #99978F;
+}
+
+.portfolio-heading h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-top: 18px;
+}
+
+.portfolio-heading h2 span {
+  color: #8C52FF;
+}
+
+.portfolio-heading > p {
+  color: #A5A39B;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+/* BOOK FRAME */
+
+.portfolio-book-area {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portfolio-book-frame {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.gemnix-flipbook {
+  margin: 0 auto;
+}
+
+/* INDIVIDUAL PAGES */
+
+.gemnix-book-page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #E5E8CE;
+  color: #11110F;
+  position: relative;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.gem­nix-book-page * {
+  box-sizing: border-box;
+}
+
+/* COVER */
+
+.gem­nix-book-page.cover {
+  color: #E5E8CE;
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(140,82,255,.22), transparent 42%),
+    linear-gradient(135deg, #17151D, #080808 70%);
+}
+
+.book-cover-content {
+  height: 100%;
+  padding: 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-cover-content::before {
+  content: "";
+  position: absolute;
+  width: 85%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(229,232,206,.12);
+  border-radius: 50%;
+  right: -45%;
+  top: -15%;
+  box-shadow:
+    0 0 0 35px rgba(229,232,206,.025),
+    0 0 0 70px rgba(229,232,206,.02),
+    0 0 0 110px rgba(140,82,255,.04);
+  pointer-events: none;
+}
+
+.book-page-topline,
+.book-page-bottomline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: #99978F;
+}
+
+.book-cover-center {
+  position: relative;
+  z-index: 1;
+  padding-left: 3%;
+}
+
+.book-logo-mark {
+  display: block;
+  color: #8C52FF;
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.2;
+}
+
+.book-cover-center h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.7rem);
+  font-weight: normal;
+  line-height: 1.35;
+  margin: 12px 0;
+}
+
+.book-cover-center p {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  line-height: 1.8;
+  letter-spacing: .18em;
+  color: #AAA99F;
+}
+
+/* ABOUT PAGES */
+
+.gem­nix-book-page.about {
+  background:
+    radial-gradient(ellipse at 95% 5%, rgba(140,82,255,.11), transparent 40%),
+    #E5E8CE;
+}
+
+.book-about-content {
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-about-content::after {
+  content: "";
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(17,17,15,.10);
+  border-radius: 50%;
+  right: -35%;
+  bottom: -45%;
+  pointer-events: none;
+}
+
+.book-about-content .book-page-topline,
+.book-about-content .book-page-bottomline {
+  color: #77786B;
+}
+
+.book-about-main {
+  position: relative;
+  z-index: 1;
+}
+
+.book-eyebrow {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: .15em;
+  color: #77786B;
+}
+
+.book-about-number {
+  display: block;
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.2;
+  color: rgba(140,82,255,.7);
+  margin-top: 12px;
+}
+
+.book-about-main h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: normal;
+  line-height: 1.4;
+  margin: 8px 0 16px;
+}
+
+.book-accent-line {
+  width: 65px;
+  height: 2px;
+  background: #8C52FF;
+  margin-bottom: 18px;
+}
+
+.book-description {
+  max-width: 95%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(17px, 2vw, 23px);
+  line-height: 1.35;
+  color: #33342B;
+}
+
+.book-detail {
+  max-width: 95%;
+  margin-top: 14px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(15px, 1.7vw, 19px);
+  line-height: 1.4;
+  color: #6B6B5D;
+}
+
+.book-about-content .book-page-bottomline {
+  position: relative;
+  z-index: 1;
+}
+
+/* CLOSING COVER */
+
+.gem­nix-book-page.closing {
+  color: #E5E8CE;
+  background:
+    radial-gradient(ellipse at center, rgba(140,82,255,.22), transparent 55%),
+    #090909;
+}
+
+.book-closing-content {
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.book-closing-content .book-page-topline,
+.book-closing-content .book-page-bottomline {
+  width: 100%;
+}
+
+.book-closing-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.book-closing-center > p {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: #AAA99F;
+  margin: 18px 0;
+}
+
+.book-closing-center h2 {
+  font-family: "Dune Rise", sans-serif;
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.book-closing-center a {
+  margin-top: 24px;
+  color: #E5E8CE;
+  text-decoration: none;
+  border-bottom: 1px solid #8C52FF;
+  padding-bottom: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+/* NAVIGATION */
+
+.portfolio-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 35px;
+}
+
+.portfolio-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(229,232,206,.25);
+  border-radius: 50%;
+  color: #E5E8CE;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  transition: .25s ease;
+}
+
+.portfolio-controls button:hover:not(:disabled) {
+  color: #080808;
+  background: #E5E8CE;
+  border-color: #E5E8CE;
+}
+
+.portfolio-controls button:disabled {
+  opacity: .25;
+  cursor: not-allowed;
+}
+
+.portfolio-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: #E5E8CE;
+}
+
+.portfolio-counter i {
+  width: 35px;
+  height: 1px;
+  background: #8C52FF;
+}
+
+.portfolio-hint {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: .2em;
+  color: #777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .gemnix-portfolio {
+    padding: 75px 5%;
+  }
+
+  .portfolio-heading {
+    display: block;
+    margin-bottom: 35px;
+  }
+
+  .portfolio-heading > p {
+    margin-top: 15px;
+    font-size: 16px;
+  }
+
+  .portfolio-book-frame {
+    overflow: hidden;
+  }
+
+  .book-page-topline,
+  .book-page-bottomline {
+    font-size: 7px;
+  }
+
+  .book-about-main h2 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+
+  .book-description {
+    font-size: clamp(15px, 3.4vw, 19px);
+  }
+
+  .book-detail {
+    font-size: clamp(13px, 3vw, 16px);
+  }
+
+  .portfolio-controls {
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portfolio-heading h2 {
+    font-size: 2rem;
+  }
+
+  .portfolio-hint {
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+
+  .portfolio-controls {
+    gap: 20px;
+  }
+
+  .portfolio-controls button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-controls button {
+    transition: none;
+  }
+}
+
+.gemnix-book-page {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+  background: #E5E8CE;
+  color: #11110F;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.gemnix-book-page *,
+.gemnix-book-page *::before,
+.gemnix-book-page *::after {
+  box-sizing: border-box;
+}
+
+.gemnix-flipbook {
+  margin: 0 auto;
+}
+
+
+/* ==========================================
+   GEMNIX — PREMIUM EDITORIAL BOOK FINISH
+========================================== */
+
+/* Smaller book presentation */
+
+.portfolio-book-area {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.portfolio-book-frame {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.gemnix-flipbook {
+  margin: 0 auto;
+  filter:
+    drop-shadow(0 25px 35px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 4px 10px rgba(140, 82, 255, 0.07));
+}
+
+/* Physical paper appearance */
+
+.gemnix-book-page {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #E9E8D5;
+  color: #24231E;
+  box-shadow:
+    inset 1px 0 rgba(255, 255, 255, 0.7),
+    inset -1px 0 rgba(70, 60, 40, 0.08);
+}
+
+/* Fine paper grain and natural paper variation */
+
+.gemnix-book-page.about::before,
+.gemnix-book-page.cover::before,
+.gemnix-book-page.closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(80, 70, 45, 0.025) 0px,
+      rgba(80, 70, 45, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.10) 0px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(255, 255, 255, 0.45),
+      transparent 65%
+    );
+  mix-blend-mode: multiply;
+}
+
+/* Keep text above the paper texture */
+
+.book-cover-content,
+.book-about-content,
+.book-closing-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Refined book typography */
+
+.book-page-topline,
+.book-page-bottomline {
+  font-size: 7px;
+  letter-spacing: 0.17em;
+  color: #858172;
+}
+
+.book-cover-center {
+  padding-left: 4%;
+}
+
+.book-logo-mark {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+}
+
+.book-cover-center h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+  margin: 10px 0;
+}
+
+.book-cover-center p {
+  font-size: 7px;
+  line-height: 1.9;
+  letter-spacing: 0.19em;
+}
+
+.book-eyebrow {
+  font-size: 7px;
+  letter-spacing: 0.18em;
+}
+
+.book-about-number {
+  font-size: 2.5rem;
+  margin-top: 10px;
+}
+
+.book-about-main h2 {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  margin: 7px 0 13px;
+}
+
+.book-accent-line {
+  width: 42px;
+  height: 1px;
+  margin-bottom: 14px;
+}
+
+.book-description {
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.55;
+  max-width: 90%;
+  color: #454438;
+}
+
+.book-detail {
+  font-size: clamp(13px, 1.3vw, 16px);
+  line-height: 1.6;
+  max-width: 90%;
+  margin-top: 12px;
+  color: #777365;
+}
+
+.book-closing-center .book-logo-mark {
+  font-size: 3rem;
+}
+
+.book-closing-center > p {
+  font-size: 7px;
+  letter-spacing: 0.2em;
+}
+
+.book-closing-center h2 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  line-height: 1.4;
+}
+
+.book-closing-center a {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+/* More subtle cover treatment */
+
+.gemnix-book-page.cover {
+  background-color: #E9E8D5;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.25),
+      transparent 65%
+    );
+}
+
+.gemnix-book-page.about {
+  background-color: #E9E8D5;
+}
+
+.gemnix-book-page.closing {
+  background-color: #17151D;
+}
+
+/* Book navigation */
+
+.portfolio-controls {
+  margin-top: 28px;
+}
+
+.portfolio-hint {
+  font-size: 7px;
+  letter-spacing: 0.18em;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .portfolio-book-area {
+    max-width: 100%;
+  }
+
+  .portfolio-book-frame {
+    max-width: 100%;
+  }
+
+  .book-page-topline,
+  .book-page-bottomline {
+    font-size: 6px;
+  }
+
+  .book-cover-center h2 {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+
+  .book-description {
+    font-size: 15px;
+  }
+
+  .book-detail {
+    font-size: 13px;
+  }
+}
