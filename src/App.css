@@ -4256,6 +4256,6 @@ img {
   }
 
   .footer-crowd canvas {
-    transform: translateY(40px) !important;
+    transform: translateY(120px) !important;
   }
 }
