@@ -4243,3 +4243,19 @@ img {
     font-size: 8px !important;
   }
 }
+
+/* GEMNIX — MOVE MOBILE CROWD LOWER */
+
+@media (max-width: 768px) {
+  .footer {
+    overflow: visible !important;
+  }
+
+  .footer-crowd {
+    overflow: visible !important;
+  }
+
+  .footer-crowd canvas {
+    transform: translateY(40px) !important;
+  }
+}

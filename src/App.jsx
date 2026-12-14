@@ -40,14 +40,78 @@ const serviceOptions = [
   "UI/UX & Branding",
 ];
 
-const budgetOptions = [
-  "Below ₹10,000",
-  "₹10,000 – ₹25,000",
-  "₹25,000 – ₹50,000",
-  "₹50,000 – ₹1,00,000",
-  "Above ₹1,00,000",
-  "Let's discuss",
-];
+/*
+ * Indicative budget bands for each service.
+ * The final band is open-ended. These are enquiry ranges, not fixed quotes.
+ */
+const serviceBudgetTiers = {
+  "Website Development": [
+    [10000, 25000],
+    [25000, 50000],
+    [50000, 100000],
+    [100000, null],
+  ],
+  "Mobile Applications": [
+    [25000, 50000],
+    [50000, 100000],
+    [100000, 200000],
+    [200000, null],
+  ],
+  "Custom Software": [
+    [30000, 75000],
+    [75000, 150000],
+    [150000, 300000],
+    [300000, null],
+  ],
+  "AI & Automation": [
+    [15000, 40000],
+    [40000, 100000],
+    [100000, 200000],
+    [200000, null],
+  ],
+  "UI/UX & Branding": [
+    [5000, 15000],
+    [15000, 30000],
+    [30000, 60000],
+    [60000, null],
+  ],
+};
+
+const formatINR = (amount) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+
+/*
+ * For multiple services, add the matching tier ranges together.
+ * This gives the client a combined project budget instead of showing
+ * the price band for only one of their selected services.
+ */
+const getBudgetOptions = (selectedServices) => {
+  if (selectedServices.length === 0) return [];
+
+  const combinedTiers = [0, 1, 2, 3].map((tierIndex) =>
+    selectedServices.reduce(
+      (total, service) => {
+        const [minimum, maximum] = serviceBudgetTiers[service][tierIndex];
+        total.minimum += minimum;
+        if (maximum !== null) total.maximum += maximum;
+        return total;
+      },
+      { minimum: 0, maximum: 0 }
+    )
+  );
+
+  return [
+    `${formatINR(combinedTiers[0].minimum)} – ${formatINR(combinedTiers[0].maximum)}`,
+    `${formatINR(combinedTiers[1].minimum)} – ${formatINR(combinedTiers[1].maximum)}`,
+    `${formatINR(combinedTiers[2].minimum)} – ${formatINR(combinedTiers[2].maximum)}`,
+    `${formatINR(combinedTiers[3].minimum)} and above`,
+    "Let's discuss",
+  ];
+};
 
 const themeOptions = [
   "Minimal",
@@ -263,7 +327,12 @@ timers.push(window.setTimeout(() => setIntroPhase("done"), 5100));
         ? previous.filter((item) => item !== service)
         : [...previous, service]
     );
+
+    // A changed service combination needs a fresh matching budget choice.
+    setSelectedBudget("");
   };
+
+  const dynamicBudgetOptions = getBudgetOptions(serviceChoices);
 
   /* WHATSAPP REDIRECT FROM SERVICES WIZARD */
 
@@ -508,11 +577,13 @@ timers.push(window.setTimeout(() => setIntroPhase("done"), 5100));
               <h3>What's your budget?</h3>
 
               <p className="wizard-hint">
-                This helps us suggest the right approach.
+                Budget ranges are adjusted to match your selected
+                {serviceChoices.length > 1 ? " services" : " service"}.
+                These are indicative project ranges.
               </p>
 
               <div className="wizard-options">
-                {budgetOptions.map((budget) => (
+                {dynamicBudgetOptions.map((budget) => (
                   <button
                     type="button"
                     key={budget}
