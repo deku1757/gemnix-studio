@@ -803,8 +803,8 @@ timers.push(window.setTimeout(() => setIntroPhase("done"), 5100));
             <div className="footer-column">
               <span className="footer-heading">GET IN TOUCH</span>
 
-              <a href="mailto:gokul1757gm@gmail.com">
-                gokul1757gm@gmail.com
+              <a href="mailto:gemnixtechnologies@gmail.com">
+                gemnixtechnologies@gmail.com
               </a>
 
               <a href="tel:+919042264356">
